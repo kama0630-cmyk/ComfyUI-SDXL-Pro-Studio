@@ -1,11 +1,17 @@
 # ComfyUI-SDXL-Pro-Studio
 
+![SDXL Pro Studio](assets/banner_sdxl_pro_studio.png)
+
 An integrated, model-agnostic ComfyUI studio rig and custom node pack for **Stable Diffusion XL (SDXL)**.
 
 It combines community-standard ComfyUI nodes and Fooocus-inspired controls into one streamlined workflow ([`workflows/SDXL_Pro_Studio_EN.json`](workflows/SDXL_Pro_Studio_EN.json)) featuring **4-Stage Fast Preview & Selective Polish**, **5-part selective `FaceDetailer` refinement**, a **1.5x diffusion refiner + quality finisher**, and **zero-overhead Fooocus 4-in-1 controls** — all structured so a **first-time run works with just a single SDXL checkpoint and zero validation errors**.
 
 > **Hardware Compatibility:** Runs on **any SDXL-capable GPU** (**8GB+ VRAM recommended**). All optional detailers, upscalers, and Fooocus control loaders are **bypassed by default** so base generation stays fast and lightweight on any card.  
 > **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+
+## Visual Quick-Start (Zero-Error Setup in 3 Clicks)
+
+![Visual Quick-Start Cheat Sheet](assets/showcase_3_visual_quickstart.png)
 
 ---
 
@@ -21,6 +27,8 @@ It combines community-standard ComfyUI nodes and Fooocus-inspired controls into 
    - **Mode 3 (`Polish & Save`)**: Skips Stage 1 sampling in `0.00s` and routes the cached preview only through the Zone 4 detailers and/or Zone 5 upscaler you turned ON.
    - **Mode 4 (`External Image`)**: Skips Stage 1 sampling and polishes any external image loaded in Zone 2 `LoadImage`.
 
+![Stage 1 Draft vs Stage 3 Polish Proof](assets/showcase_1_preview_vs_polish.png)
+
 3. **SDXL-Aware Detail & Quality Pipeline**
    - `PerturbedAttentionGuidance (PAG)` + `RescaleCFG` + `SDXLStudioDetailDaemonPatcher` (log-sigma cosine curve applied to Stage 1 only, avoiding over-sharpening in downstream detailers).
    - `SDXLStudioResolutionSelector`: 13 SDXL golden-ratio presets + custom dimensions emitting native **4-channel SDXL latents**.
@@ -33,6 +41,8 @@ It combines community-standard ComfyUI nodes and Fooocus-inspired controls into 
    - **CPDS** (`SDXLFooocusCPDSPreprocessor` + Fooocus XL CPDS ControlNet): contrast-preserving grayscale structure and depth locking.
    - **PyraCanny** (`PyraCannyPreprocessor` + Stability AI Canny Control-LoRA): crisp multi-scale edge locking.
    - Backed by lazy `SDXLStudioModelSwitch` and `SDXLStudioConditioningSwitch` nodes — disabled branches incur **0% runtime execution overhead**.
+
+![Optional Fooocus 4-in-1 Controls Proof](assets/showcase_2_fooocus_controls.png)
 
 ---
 
