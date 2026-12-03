@@ -1,6 +1,6 @@
 # SDXL Pro Studio — Zero-Error 4-Stage Fast Preview & Polish + Optional Fooocus 4-in-1 Controls
 
-> **100% Full-Featured English Release** — Works on **any SDXL-capable GPU** (**8GB+ VRAM recommended**). All optional detailers, upscalers, and Fooocus control loaders ship **bypassed by default** so a first-time run works with **just 1 standard SDXL checkpoint and zero validation errors**.  
+> **v1.0.0 Release** — Works on **any SDXL-capable GPU** (**8GB+ VRAM recommended**). All optional detailers, upscalers, and Fooocus control loaders ship **bypassed by default** so a first-time run works with **just 1 standard SDXL checkpoint and zero validation errors**.  
 > **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
 
 ![SDXL Pro Studio](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio/main/assets/banner_sdxl_pro_studio.png)
