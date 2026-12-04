@@ -1,14 +1,21 @@
 [project]
-name = "comfyui-sdxl-pro-studio"
+name = "sdxl-pro-studio"
 description = "All-in-one ComfyUI custom nodes and workflow for SDXL: 4-Stage Fast Preview & Polish Switch, 5-part selective SAM detailers, 1.5x refiner & quality finisher, and optional zero-overhead Fooocus 4-in-1 controls."
 version = "1.0.0"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
+dependencies = [
+    "opencv-python-headless",
+    "numpy",
+]
 
 [project.urls]
+Homepage = "https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio"
 Repository = "https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio"
+Documentation = "https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio#readme"
+Issues = "https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio/issues"
 
 [tool.comfy]
-PublisherId = "sdxl-pro-studio"
+PublisherId = "kama0630"
 DisplayName = "SDXL Pro Studio (Fast Preview, Polish & Fooocus Controls)"
 Icon = ""

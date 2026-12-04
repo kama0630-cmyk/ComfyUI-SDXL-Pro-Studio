@@ -48,7 +48,14 @@ It combines community-standard ComfyUI nodes and Fooocus-inspired controls into 
 
 ## 1. Installation
 
-### Step 1 — Install This Pack
+### Option 1 — ComfyUI-Manager / Comfy Registry (1-Click, Recommended)
+* **ComfyUI-Manager**: Search for **`SDXL Pro Studio`** (or click **`Install Missing Custom Nodes`** after dropping [`workflows/SDXL_Pro_Studio_EN.json`](workflows/SDXL_Pro_Studio_EN.json) onto ComfyUI).
+* **Comfy CLI**:
+  ```bash
+  comfy node install sdxl-pro-studio
+  ```
+
+### Option 2 — Manual `git clone` (Step 1)
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio.git
