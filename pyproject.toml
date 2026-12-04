@@ -1,7 +1,7 @@
 [project]
 name = "sdxl-pro-studio"
 description = "All-in-one ComfyUI custom nodes and workflow for SDXL: 4-Stage Fast Preview & Polish Switch, 5-part selective SAM detailers, 1.5x refiner & quality finisher, and optional zero-overhead Fooocus 4-in-1 controls."
-version = "1.0.0"
+version = "1.0.1"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
