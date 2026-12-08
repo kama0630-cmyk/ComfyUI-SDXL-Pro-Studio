@@ -1,7 +1,7 @@
 [project]
 name = "sdxl-pro-studio"
-description = "All-in-one ComfyUI custom nodes and workflow for SDXL: 4-Stage Fast Preview & Polish Switch, 5-part selective SAM detailers, 1.5x refiner & quality finisher, and optional zero-overhead Fooocus 4-in-1 controls."
-version = "1.0.1"
+description = "All-in-one ComfyUI custom nodes and workflow for SDXL: 1-Click LED Cockpit UI, 4-Stage Fast Preview & Polish Switch, PAG + CFGZeroStar + Log-Sigma Detail Daemon, clean 4-Zone Context Bus Detailers, SeedVR2 3B INT8 1.0x/2K, and zero-overhead Fooocus 4-in-1 controls."
+version = "2.0.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [

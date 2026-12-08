@@ -8,6 +8,7 @@ soft-blend/detail/sensor-grain finishing.
 
 from __future__ import annotations
 
+import gc
 import logging
 import math
 
@@ -418,3 +419,62 @@ class SDXLStudioQualityMaster:
             out = (out + noise * weight).clamp(0.0, 1.0)
 
         return (out, target_w, target_h)
+
+
+class SDXLStudioVRAMCleanup:
+    """Lightweight built-in pass-through VRAM cleanup between Stage 1, Detailers, and SeedVR2."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "image": ("IMAGE",),
+            }
+        }
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("image",)
+    FUNCTION = "cleanup"
+    CATEGORY = "SDXL Pro Studio"
+
+    def cleanup(self, image):
+        gc.collect()
+        try:
+            import comfy.model_management as mm
+
+            mm.soft_empty_cache()
+        except Exception:
+            pass
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except Exception:
+            pass
+        return (image,)
+
+
+class SDXLStudioOptionalRoute:
+    """Pass-through router that returns override_image when active, or falls back to base_image when bypassed."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "base_image": ("IMAGE",),
+            },
+            "optional": {
+                "override_image": ("IMAGE",),
+            },
+        }
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("image",)
+    FUNCTION = "route"
+    CATEGORY = "SDXL Pro Studio"
+
+    def route(self, base_image, override_image=None):
+        if override_image is not None and not isinstance(override_image, ExecutionBlocker):
+            return (override_image,)
+        return (base_image,)

@@ -87,13 +87,20 @@ MODELS: list[ModelSpec] = [
         url="https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt",
         description="YOLOv8s hand detector (Zone 4-3 Hands Detailer)",
     ),
-    # Group: upscaler (Zone 5 Optional Refiner)
+    # Group: seedvr2 (Zone 5-1 / 5-2 Optional SeedVR2 3B INT8 2K Restoration)
     ModelSpec(
-        key="realesrgan_x2",
-        group="upscaler",
-        rel_path="upscale_models/RealESRGAN_x2.pth",
-        url="https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth",
-        description="RealESRGAN 2x upscaler base (Zone 5 Full-Frame Refiner)",
+        key="seedvr2_3b_int8",
+        group="seedvr2",
+        rel_path="diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        url="https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        description="SeedVR2 3B INT8 diffusion restoration model (Zone 5-1 / 5-2)",
+    ),
+    ModelSpec(
+        key="seedvr2_ema_vae",
+        group="seedvr2",
+        rel_path="vae/seedvr2_ema_vae_fp16.safetensors",
+        url="https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+        description="SeedVR2 EMA VAE FP16 (Zone 5-1 / 5-2)",
     ),
 ]
 
@@ -191,10 +198,10 @@ def interactive_select(models_dir: pathlib.Path, force: bool) -> int:
     print("=== SDXL Pro Studio — Optional Model Downloader ===")
     print(f"Models directory: {models_dir}\n")
     print("Choose a group to download:")
-    print("  1. fooocus   — Zone 7 Fooocus 4-in-1 Controls (CLIP Vision, IP-Adapter Plus/Face, CPDS, PyraCanny)")
+    print("  1. fooocus   — Zone 6 Fooocus 4-in-1 Controls (CLIP Vision, IP-Adapter Plus/Face, CPDS, PyraCanny)")
     print("  2. detailers — Zone 4 Detailers core (SAM ViT-B, face_yolov8m, hand_yolov8s)")
-    print("  3. upscaler  — Zone 5 Full-Frame Refiner (RealESRGAN_x2)")
-    print("  4. all       — Download all 9 optional models above")
+    print("  3. seedvr2   — Zone 5-1/5-2 SeedVR2 3B INT8 2K Restoration (UNET + EMA VAE)")
+    print("  4. all       — Download all optional models above")
     print("  5. list      — Show status & URLs only")
     print("  0. exit\n")
 
@@ -202,7 +209,7 @@ def interactive_select(models_dir: pathlib.Path, force: bool) -> int:
     mapping = {
         "1": "fooocus",
         "2": "detailers",
-        "3": "upscaler",
+        "3": "seedvr2",
         "4": "all",
     }
     if choice == "0" or not choice:
@@ -239,9 +246,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--group",
-        choices=["fooocus", "detailers", "upscaler", "all"],
+        choices=["fooocus", "detailers", "seedvr2", "upscaler", "all"],
         default=None,
-        help="Download all models in the specified group.",
+        help="Download all models in the specified group ('upscaler' is an alias for 'seedvr2').",
     )
     parser.add_argument(
         "--item",
@@ -271,7 +278,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.group == "all":
             targets.extend(MODELS)
         else:
-            targets.extend(m for m in MODELS if m.group == args.group)
+            grp = "seedvr2" if args.group == "upscaler" else args.group
+            targets.extend(m for m in MODELS if m.group == grp)
     if args.item:
         by_key = {m.key: m for m in MODELS}
         for k in args.item:
