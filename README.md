@@ -140,3 +140,8 @@ Built upon open-source work from the ComfyUI and Fooocus communities:
 
 ## License
 MIT License — see [LICENSE](LICENSE).
+
+---
+
+## Support & Community — Kama Pro Studio
+> ☕ **Support Kama Pro Studio:** If these free open-source workflows save you time, you can buy me a coffee at [**ko-fi.com/kamaprostudio**](https://ko-fi.com/kamaprostudio) or follow release updates and 2K previews on X [**@kamaprostudio**](https://x.com/kamaprostudio) — thank you for your support!
