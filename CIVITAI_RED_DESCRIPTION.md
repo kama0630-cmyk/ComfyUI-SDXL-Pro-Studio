@@ -1,7 +1,6 @@
 # SDXL Pro Studio — 1-Click LED Cockpit, SeedVR2 2K & Fooocus 4-in-1 Controls
 
-> **v2.0 Release** — Works on **any SDXL-capable GPU** (**8–12GB+ VRAM recommended**). All optional detailers (`Zone 4-1..4-5`), SeedVR2 (`Zone 5-1..5-2`), and Fooocus controls (`Zone 6`) ship **bypassed / lazy-skipped by default** so a first-time Pure T2I run works with **just 1 standard SDXL checkpoint and zero validation errors**.  
-> **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+> **v2.0 Release** — Model-agnostic SDXL studio rig. All optional detailers (`Zone 4-1..4-5`), SeedVR2 (`Zone 5-1..5-2`), and Fooocus controls (`Zone 6`) ship **bypassed / lazy-skipped by default** so a first-time Pure T2I run works with **just 1 standard SDXL checkpoint and zero validation errors**.  
 
 ![SDXL Pro Studio V2.0](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio/main/assets/banner_sdxl_pro_studio.png)
 

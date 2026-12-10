@@ -6,8 +6,7 @@ An integrated, model-agnostic ComfyUI studio rig and custom node pack for **Stab
 
 **V2.0** pairs a **1-Click LED Cockpit UI** (`sdxl_studio_cockpit.js`), a **1.86x faster Stage 1 guidance stack** (`PAG 2.0 + CFGZeroStar + SDXL Log-Sigma Detail Daemon`, `28 steps · ~12.5s`), a **Clean 4-Zone Context Bus** for 5-part selective `FaceDetailer`, **SeedVR2 3B INT8** (`1.0x` super-sampling + `2K` promote switch), and **zero-overhead Fooocus 4-in-1 controls** into one streamlined workflow ([`workflows/SDXL_Pro_Studio_v2.0.json`](workflows/SDXL_Pro_Studio_v2.0.json)) — with **14-loader `properties.models` 1-click auto-download** and **zero missing-file errors** on first run.
 
-> **Hardware Compatibility:** Runs on **any SDXL-capable GPU** (**8–12GB+ VRAM recommended**). All optional detailers (`Zone 4-1..4-5`), SeedVR2 (`Zone 5-1..5-2`), and Fooocus controls (`Zone 6`) are **bypassed / lazy-skipped by default** so base generation works with **just 1 SDXL checkpoint**.  
-> **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+> **Zero-Error First Run:** Model-agnostic SDXL studio rig. All optional detailers (`Zone 4-1..4-5`), SeedVR2 (`Zone 5-1..5-2`), and Fooocus controls (`Zone 6`) are **bypassed / lazy-skipped by default** so base generation works with **just 1 SDXL checkpoint**.  
 
 ## Visual Quick-Start (Zero-Error Setup in 3 Clicks)
 
